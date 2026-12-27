@@ -78,7 +78,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script>(function(){const of=window.fetch;window.fetch=function(u,o){const s=String(u&&u.url||u);if(/index\.(wasm|pck)(\?|$)/.test(s)&&'DecompressionStream' in window){return of(s.replace(/index\.(wasm|pck)/,'index.$1.gz'),o).then(r=>{if(!r.ok)return of(u,o);const t=s.includes('.wasm')?'application/wasm':'application/octet-stream';return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'Content-Type':t}});});}return of(u,o);};})();</script>
+<script>(function(){const of=window.fetch;async function parts(base,o){const bufs=[];for(let i=0;i<40;i++){const r=await of(base+i,o);if(!r.ok)break;bufs.push(await r.blob());}return bufs.length?new Blob(bufs):null;}window.fetch=function(u,o){const s=String(u&&u.url||u);const m=s.match(/index\.(wasm|pck)(\?|$)/);if(m&&'DecompressionStream' in window){const t=m[1]==='wasm'?'application/wasm':'application/octet-stream';const gz=s.replace(/index\.(wasm|pck)/,'index.$1.part');return parts(gz,o).then(b=>b?b.stream():null).then(st=>st?new Response(st.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'Content-Type':t}}):of(u,o));}return of(u,o);};})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -97,7 +97,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28032800,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28597008,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
